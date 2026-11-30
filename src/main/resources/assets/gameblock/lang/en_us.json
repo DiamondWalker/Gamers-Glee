@@ -18,13 +18,18 @@
   "game.gameblock.defusal": "Defusal",
   "game.gameblock.flying_chicken": "Flying Chicken",
   "game.gameblock.multiplayer": "Join Game",
+  "game.gameblock.paddles": "Paddles",
   "game.gameblock.serpent": "Serpent",
 
   "item.gameblock.block_break": "Block Break Cartridge",
   "item.gameblock.defusal": "Defusal Cartridge",
   "item.gameblock.flying_chicken": "Flying Chicken Cartridge",
   "item.gameblock.gameblock": "Gameblock",
+  "item.gameblock.paddles": "Paddles Cartridge",
   "item.gameblock.serpent": "Serpent Cartridge",
+
+  "item.gameblock.cartridge.players": "Players: %1$s",
+  "item.gameblock.cartridge.players_range": "Players: %1$s-%2$s",
 
   "gui.gameblock.os.no_cartridges_1": "No cartridges detected.",
   "gui.gameblock.os.no_cartridges_2": "Find some in loot chests!",
@@ -42,5 +47,13 @@
   "gui.gameblock.flying_chicken.best": "Best: %s",
   "gui.gameblock.flying_chicken.new_best": "New Best!",
   "gui.gameblock.flying_chicken.retry": "Retry?",
-  "itemGroup.gameblock": "Gamer's Glee"
+  "itemGroup.gameblock": "Gamer's Glee",
+  "gui.gameblock.os.enter_game_code": "Enter 8-character game code:",
+  "gui.gameblock.os.select_game_code": "Enter",
+
+  "gui.gameblock.paddles.enter_game_code": "Enter an 8-character game code:",
+  "gui.gameblock.paddles.game_code_already_used": "That game code is already used!",
+  "gui.gameblock.paddles.game_code_info": "(Other players will need this code to join!)",
+  "gui.gameblock.paddles.waiting_for_players": "Waiting for players...",
+  "gui.gameblock.paddles.game_code_reminder": "(Remember: your game code is %s)"
 }

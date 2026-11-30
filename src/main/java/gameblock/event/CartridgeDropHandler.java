@@ -1,6 +1,7 @@
 package gameblock.event;
 
 import gameblock.registry.GameblockItems;
+import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -25,6 +26,7 @@ public class CartridgeDropHandler {
                     GameblockItems.CARTRIDGE_BLOCK_BREAK.get(),
                     GameblockItems.CARTRIDGE_FLYING_CHICKEN.get(),
                     GameblockItems.CARTRIDGE_DEFUSAL.get(),
+                    GameblockItems.CARTRIDGE_PADDLES.get()
             };
             ItemStack item = new ItemStack(cartridges[dropper.getRandom().nextInt(cartridges.length)]);
             ItemEntity itementity = new ItemEntity(dropper.level(), dropper.getX(), dropper.getY(), dropper.getZ(), item);

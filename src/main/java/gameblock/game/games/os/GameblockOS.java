@@ -80,7 +80,7 @@ public class GameblockOS extends GameInstance<OSNetworkManager> {
         addIcon(
                 networkManager::sendMultiplayerPrompt,
                 ResourceLocation.fromNamespaceAndPath(GameblockMod.MODID, "textures/gui/logo/multiplayer.png"),
-                Component.translatable("icon.gameblock.multiplayer")
+                Component.translatable("game.gameblock.multiplayer")
         );
     }
 
