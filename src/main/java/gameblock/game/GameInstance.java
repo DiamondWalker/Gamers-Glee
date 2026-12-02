@@ -2,21 +2,17 @@ package gameblock.game;
 
 import gameblock.capability.GameCapability;
 import gameblock.capability.GameCapabilityProvider;
-import gameblock.packet.GameUpdatePacket;
 import gameblock.registry.GameblockItems;
-import gameblock.registry.GameblockPackets;
 import gameblock.util.*;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.Music;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec2;
 
-import java.util.Collection;
 import java.util.UUID;
 
 public abstract class GameInstance <T extends NetworkManager<?>> {
@@ -29,7 +25,7 @@ public abstract class GameInstance <T extends NetworkManager<?>> {
     public static final int MIN_Y = -MAX_Y;
 
     private long gameTime = 0;
-    private GameState gameState = GameState.ACTIVE;
+    private GameState gameState = GameState.GAME_ACTIVE;
 
     public GamePrompt<?> prompt = null;
 
@@ -93,9 +89,9 @@ public abstract class GameInstance <T extends NetworkManager<?>> {
         if (!isClientSide()) {
             networkManager.sendGameState(state);
         }
-        if (state == GameState.WIN) {
+        if (state == GameState.GAME_OVER_WIN) {
             onGameWin();
-        } else if (state == GameState.LOSS) {
+        } else if (state == GameState.GAME_OVER_LOSS) {
             onGameLoss();
         }
     }
@@ -204,7 +200,7 @@ public abstract class GameInstance <T extends NetworkManager<?>> {
     public void click(Vec2 clickCoordinates, Direction1D buttonPressed) {}
 
     public boolean isGameOver() {
-        return gameState != GameState.ACTIVE;
+        return gameState != GameState.GAME_ACTIVE;
     }
 
     public final void baseTick() {

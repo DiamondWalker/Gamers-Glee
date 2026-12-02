@@ -95,7 +95,7 @@ public class PaddlesGame extends GameInstance<PaddlesNetworkManager> {
 
         if (!isClientSide()) {
             networkManager.sendGameStart(left, right);
-            setGameState(GameState.ACTIVE);
+            setGameState(GameState.GAME_ACTIVE);
         }
     }
 
@@ -140,7 +140,7 @@ public class PaddlesGame extends GameInstance<PaddlesNetworkManager> {
                 ball.resetBall();
                 networkManager.sendScoreUpdate(leftScore, rightScore);
                 if (gameEnd) {
-                    setGameState(GameState.LOSS);
+                    setGameState(GameState.GAME_OVER_OTHER);
                 }
             }
         }

@@ -94,7 +94,7 @@ public class DefusalGame extends GameInstance<DefusalNetworkManager> {
             if (secondsBefore != secondsAfter) {
                 networkManager.sendTime(timeLeft);
             }
-            if (timeLeft <= 0) setGameState(GameState.LOSS);
+            if (timeLeft <= 0) setGameState(GameState.GAME_OVER_LOSS);
         }
     }
 
@@ -109,7 +109,7 @@ public class DefusalGame extends GameInstance<DefusalNetworkManager> {
             });
         }
 
-        if (isWon.get()) setGameState(GameState.WIN);
+        if (isWon.get()) setGameState(GameState.GAME_OVER_WIN);
     }
 
     protected void reveal(Vec2i tile) {
@@ -117,7 +117,7 @@ public class DefusalGame extends GameInstance<DefusalNetworkManager> {
         if (defusalTile == null || defusalTile.getState() != DefusalTile.State.HIDDEN) return;
 
         if (defusalTile.isBomb()) {
-            setGameState(GameState.LOSS);
+            setGameState(GameState.GAME_OVER_LOSS);
             return;
         }
 
@@ -213,13 +213,13 @@ public class DefusalGame extends GameInstance<DefusalNetworkManager> {
                 //renderer.drawRectangle(coords.getX() * 7, coords.getY() * 7 - 8, 6, 6, new ColorF(0.8f), 0);
                 renderer.drawTexture(SPRITE, coords.getX() * 7, coords.getY() * 7 - 8, 6, 6, 0, 32, 0, 6, 6, new ColorF(1.0f));
 
-                if (getGameState() == GameState.LOSS && tile.isBomb()) {
+                if (getGameState() == GameState.GAME_OVER_LOSS && tile.isBomb()) {
                     renderer.drawTexture(SPRITE, coords.getX() * 7, coords.getY() * 7 - 8, 7, 7, 0, 0, 0, 7, 7, new ColorF(1.0f));
                     //renderer.drawRectangle(coords.getX() * 7, coords.getY() * 7 - 8, 6, 6, new ColorF(1.0f, 0.0f, 0.0f), 0);
                 }
 
                 if (tile.getState() == DefusalTile.State.FLAGGED) {
-                    if (getGameState() == GameState.LOSS && !tile.isBomb()) {
+                    if (getGameState() == GameState.GAME_OVER_LOSS && !tile.isBomb()) {
                         renderer.drawTexture(SPRITE, coords.getX() * 7, coords.getY() * 7 - 8, 7, 7, 0, 0, 0, 7, 7, new ColorF(1.0f));
                         renderer.drawTexture(SPRITE, coords.getX() * 7, coords.getY() * 7 - 8, 6, 6, 0, 21, 0, 7, 7, new ColorF(1.0f));
                     } else {
@@ -249,9 +249,9 @@ public class DefusalGame extends GameInstance<DefusalNetworkManager> {
 
         //renderer.drawRectangle(0, 62.0f, 15, 15, new ColorF(1.0f), 0);
         int u = 0;
-        if (getGameState() == GameState.WIN) {
+        if (getGameState() == GameState.GAME_OVER_WIN) {
             u = 24;
-        } else if (getGameState() == GameState.LOSS) {
+        } else if (getGameState() == GameState.GAME_OVER_LOSS) {
             u = 8;
         } else if (getGameTime() - lastRevealTime < 5) {
             u = 16;

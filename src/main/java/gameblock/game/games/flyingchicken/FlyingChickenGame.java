@@ -6,16 +6,13 @@ import gameblock.game.GameControls;
 import gameblock.game.GameInstance;
 import gameblock.registry.GameblockGames;
 import gameblock.registry.GameblockMusic;
-import gameblock.registry.GameblockPackets;
 import gameblock.registry.GameblockSounds;
 import gameblock.util.*;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.Music;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec2;
 
 import java.util.Random;
@@ -71,11 +68,11 @@ public class FlyingChickenGame extends GameInstance<FlyingChickenNetworkManager>
 
             if (!isClientSide()) {
                 if (Math.abs(chickenY) > 75 - 5) {
-                    setGameState(GameState.LOSS);
+                    setGameState(GameState.GAME_OVER_LOSS);
                 } else {
                     pipes.forEach((Pipe pipe) -> {
                         if (Math.abs(pipe.x - chickenX) - 6 < 12 && Math.abs(pipe.y - chickenY) + 5 >= SPACE_BETWEEN_PIPES / 2) {
-                            setGameState(GameState.LOSS);
+                            setGameState(GameState.GAME_OVER_LOSS);
                         } else {
                             if (!pipe.passed && chickenX > (pipe.x - 12)) {
                                 score++;

@@ -1,7 +1,8 @@
 package gameblock.util;
 
 public enum GameState {
-    ACTIVE,
-    WIN,
-    LOSS
+    GAME_ACTIVE,
+    GAME_OVER_WIN,
+    GAME_OVER_LOSS,
+    GAME_OVER_OTHER
 }

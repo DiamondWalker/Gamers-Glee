@@ -4,17 +4,13 @@ import com.mojang.blaze3d.platform.InputConstants;
 import gameblock.GameblockMod;
 import gameblock.game.GameControls;
 import gameblock.game.GameInstance;
-import gameblock.game.NetworkManager;
 import gameblock.registry.GameblockGames;
 import gameblock.registry.GameblockMusic;
-import gameblock.registry.GameblockPackets;
 import gameblock.registry.GameblockSounds;
 import gameblock.util.*;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.Music;
-import net.minecraft.world.entity.player.Player;
 
 import java.util.ArrayList;
 import java.util.Random;
@@ -123,7 +119,7 @@ public class SerpentGame extends GameInstance<SerpentNetworkManager> {
             snakeDirectionChanged = false;
 
             if (getSnakeTicksFromTile(nextX, nextY) == -1 || isSnakeTile(nextX, nextY) && !isClientSide()) {
-                setGameState(GameState.LOSS);
+                setGameState(GameState.GAME_OVER_LOSS);
             } else {
                 headX = nextX;
                 headY = nextY;

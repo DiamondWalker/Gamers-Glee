@@ -5,17 +5,14 @@ import gameblock.GameblockMod;
 import gameblock.game.GameInstance;
 import gameblock.registry.GameblockGames;
 import gameblock.registry.GameblockMusic;
-import gameblock.registry.GameblockPackets;
 import gameblock.registry.GameblockSounds;
 import gameblock.util.*;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.Music;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec2;
 import org.joml.Matrix4f;
 import org.joml.Vector2f;
@@ -110,7 +107,7 @@ public class BlockBreakGame extends GameInstance<BlockBreakNetworkManager> {
         if (!isClientSide()) {
             int oldScore = score;
             score = (int) Math.max(0, blocksBroken - timeSinceLaunch / 100);
-            if (getGameState() == GameState.WIN) score += 100;
+            if (getGameState() == GameState.GAME_OVER_WIN) score += 100;
             if (score != oldScore || timeSinceLaunch % 20 == 0) {
                 networkManager.sendScoreUpdate(score, timeSinceLaunch / 20);
             }
@@ -177,7 +174,7 @@ public class BlockBreakGame extends GameInstance<BlockBreakNetworkManager> {
                         ballMoveUpdate = true;
                         sendBounceNoise = true;
                     } else if (ballY <= -75.0f - BALL_WIDTH / 2) {
-                        if (!isClientSide()) setGameState(GameState.LOSS);
+                        if (!isClientSide()) setGameState(GameState.GAME_OVER_LOSS);
                         return;
                     }
 
@@ -228,7 +225,7 @@ public class BlockBreakGame extends GameInstance<BlockBreakNetworkManager> {
                                 if (!isClientSide()) {
                                     blocks.set(i, null);
                                     blocksBroken++;
-                                    if (blocksBroken == blocks.size()) setGameState(GameState.WIN);
+                                    if (blocksBroken == blocks.size()) setGameState(GameState.GAME_OVER_WIN);
                                     int finalI = i;
                                     networkManager.sendBlockUpdate((short)finalI);
                                 } else {
@@ -412,7 +409,7 @@ public class BlockBreakGame extends GameInstance<BlockBreakNetworkManager> {
         } else {
             long gameOverTime = getGameTime() - endTime;
             if (gameOverTime > 20) {
-                if (getGameState() == GameState.WIN) {
+                if (getGameState() == GameState.GAME_OVER_WIN) {
                     renderer.drawText(0.0f, 16.0f, 0.7f, new ColorF(0.0f, 1.0f, 0.0f), Component.translatable("gui.gameblock.block_break.win"));
                 } else {
                     renderer.drawText(0.0f, 16.0f, 0.7f, new ColorF(1.0f, 0.0f, 0.0f), Component.translatable("gui.gameblock.block_break.lose"));
