@@ -15,6 +15,7 @@ import net.minecraftforge.common.capabilities.AutoRegisterCapability;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Collections;
+import java.util.function.Consumer;
 
 @AutoRegisterCapability
 public class GameCapability {
@@ -39,11 +40,25 @@ public class GameCapability {
      *
      * @param gameType The game to start. A value of null simply closes the current game
      */
-    public void startGame(Game<?> gameType) {
+    public <T extends GameInstance<?>> void startGame(Game<T> gameType) {
+        startGame(gameType, (game) -> {});
+    }
+
+    /**
+     * Initializes a new instance of the given game and switches to it
+     * <p>
+     * A value of null closes the current game
+     * <p>
+     * Should be called when a game is starting a game, closing a game, switching to another game, or receiving a {@link GameChangePacket}
+     *
+     * @param gameType The game to start. A value of null simply closes the current game
+     * @param postInitialize Extra actions to perform after the game is initialized but before it is sent to clients
+     */
+    public <T extends GameInstance<?>> void startGame(Game<T> gameType, Consumer<T> postInitialize) {
         leaveCurrentGame();
 
         if (gameType != null) {
-            GameInstance<?> gameInstance = gameType.constructor.apply(player.level().isClientSide());
+            T gameInstance = gameType.constructor.apply(player.level().isClientSide());
             gameInstance.players.addPlayer(player);
 
             if (!gameInstance.isClientSide()) {
@@ -54,6 +69,8 @@ public class GameCapability {
 
             if (!gameInstance.isClientSide()) gameInstance.load();
             gameInstance.initialize();
+
+            postInitialize.accept(gameInstance);
 
             setGameInstance(gameInstance);
         } else {
@@ -95,7 +112,6 @@ public class GameCapability {
                         )
                 );
             } else {
-                System.out.println("CLOSING ON");
                 GameblockPackets.sendToPlayer(
                         serverPlayer,
                         new GameChangePacket(null, Collections.emptySet())

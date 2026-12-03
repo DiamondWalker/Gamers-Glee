@@ -7,6 +7,7 @@ import gameblock.cosmetics.particles.BaseParticleCosmetic;
 import gameblock.game.GameInstance;
 import gameblock.game.GameUpdate;
 import gameblock.packet.GameUpdatePacket;
+import gameblock.registry.GameblockGames;
 import gameblock.registry.GameblockItems;
 import gameblock.registry.GameblockPackets;
 import gameblock.util.ServerSafeMinecraftAccess;
@@ -33,18 +34,25 @@ public class PlayerTickHandler {
                     GameInstance<?> game = cap.getGame();
 
                     boolean stayOpen = true;
+                    boolean disconnect = false;
                     if (!game.isClientSide()) {
                         if ((!player.getItemInHand(InteractionHand.MAIN_HAND).is(GameblockItems.GAMEBLOCK.get()) && !player.getItemInHand(InteractionHand.OFF_HAND).is(GameblockItems.GAMEBLOCK.get()))) {
                             stayOpen = false;
                         } else if (game.players.getHostPlayer() == null || !game.players.getHostPlayer().isAlive()) {
-                            stayOpen = false; // TODO: some kind of "connection lost" message
+                            disconnect = true;
                         } else {
                             GameCapability hostCapability = game.players.getHostPlayer().getCapability(GameCapabilityProvider.CAPABILITY_GAME, null).orElse(null);
-                            if (hostCapability == null || hostCapability.getGame() != game) stayOpen = false;
+                            if (hostCapability == null || hostCapability.getGame() != game) disconnect = true;
                         }
 
                         if (!stayOpen) {
                             cap.startGame(null);
+                        } else if (disconnect) {
+                            stayOpen = false;
+                            cap.startGame(GameblockGames.GAMEBLOCK_OS.get(), (os) -> {
+                                os.skipStartup();
+                                os.showDisconnectMessage();
+                            });
                         }
                     }
 

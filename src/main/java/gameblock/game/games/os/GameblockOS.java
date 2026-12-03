@@ -34,6 +34,8 @@ public class GameblockOS extends GameInstance<OSNetworkManager> {
     private GameblockLogoRenderer logoRenderer;
     private GameblockBackgroundRenderer bgRenderer;
 
+    private boolean skipStartup = false;
+
     public GameblockOS(boolean clientSide) {
         super(clientSide, GameblockGames.GAMEBLOCK_OS.get());
 
@@ -66,6 +68,21 @@ public class GameblockOS extends GameInstance<OSNetworkManager> {
         }
     }
 
+    public void skipStartup() {
+        skipStartup = true;
+        if (!isClientSide()) {
+            networkManager.sendSkipStartup();
+        }
+    }
+
+    public void showDisconnectMessage() {
+        if (!isClientSide()) {
+            networkManager.sendDisconnectMessage();
+        } else {
+            prompt = new DisconnectedGamePrompt(this);
+        }
+    }
+
     void populateIconsFromGamesList(List<Game<?>> games) {
         gameIcons.clear();
 
@@ -81,6 +98,18 @@ public class GameblockOS extends GameInstance<OSNetworkManager> {
                 networkManager::sendMultiplayerPrompt,
                 ResourceLocation.fromNamespaceAndPath(GameblockMod.MODID, "textures/gui/logo/multiplayer.png"),
                 Component.translatable("game.gameblock.multiplayer")
+        );
+
+        addIcon(
+                () -> {
+                    Player mainPlayer = players.getHostPlayer();
+                    GameCapability cap = mainPlayer.getCapability(GameCapabilityProvider.CAPABILITY_GAME, null).orElse(null);
+                    if (cap != null) {
+                        cap.startGame(null);
+                    }
+                },
+                ResourceLocation.fromNamespaceAndPath(GameblockMod.MODID, "textures/gui/logo/power_off.png"),
+                Component.translatable("game.gameblock.power_off")
         );
     }
 
@@ -104,7 +133,7 @@ public class GameblockOS extends GameInstance<OSNetworkManager> {
     @Override
     protected void tick() {
         if (isClientSide()) {
-            if (getGameTime() == 85) {
+            if (!skipStartup && getGameTime() == 85) {
                 playSound(GameblockSounds.GAMEBLOCK_LOGON.get());
             }
         }
@@ -138,12 +167,12 @@ public class GameblockOS extends GameInstance<OSNetworkManager> {
 
     @Override
     public void render(float partialTicks) {
-        if (getGameTime() <= LOGO_DURATION) {
+        if (!skipStartup && getGameTime() <= LOGO_DURATION) {
             logoRenderer.render(partialTicks);
-        } else if (menuLoaded()) {
+        } else {
             bgRenderer.render(partialTicks);
 
-            float iconTransparency = (partialTicks + getGameTime() - LOGO_DURATION - MENU_FADE_IN_TIME - ICON_FADE_IN_DELAY) / ICON_FADE_IN_TIME;
+            float iconTransparency = skipStartup ? 1.0f : (partialTicks + getGameTime() - LOGO_DURATION - MENU_FADE_IN_TIME - ICON_FADE_IN_DELAY) / ICON_FADE_IN_TIME;
             iconTransparency = Mth.clamp(iconTransparency, 0.0f, 1.0f);
 
             if (!gameIcons.isEmpty()) {
@@ -152,23 +181,19 @@ public class GameblockOS extends GameInstance<OSNetworkManager> {
                 renderer.drawRectangle(0, 0, 200, 200, new ColorF(0, 0, 0, 0.5f), 0);
                 renderer.drawText(0, 0, 1.0f, new ColorF(1.0f), Component.translatable("gui.gameblock.os.no_cartridges_1"), Component.translatable("gui.gameblock.os.no_cartridges_2"));
             }
-        } else { // loading screen
-            for (int i = 0; i < 8; i++) {
-                float angle = Mth.HALF_PI - (Mth.TWO_PI / 8) * i;
-                int currentlyLitRect = (int) ((getGameTime() / 3) % 8);
-                renderer.drawRectangle(Mth.cos(angle) * 12, Mth.sin(angle) * 12, 5.0f, 4.0f, new ColorF(i == currentlyLitRect ? 1.0f : 0.3f), angle);
-            }
         }
 
         // the fade between the logo screen and the menu screen
-        float fade = (partialTicks + getGameTime()) - LOGO_DURATION;
-        if (fade < 0) { // logo fade out
-            fade = -fade / LOGO_FADE_OUT_TIME;
-        } else { // menu fade in
-            fade = fade / MENU_FADE_IN_TIME;
-        }
-        if (fade < 1.0f) {
-            renderer.drawRectangle(0, 0, 200, 200, new ColorF(0, 0, 0, 1.0f - fade), 0);
+        if (!skipStartup) {
+            float fade = (partialTicks + getGameTime()) - LOGO_DURATION;
+            if (fade < 0) { // logo fade out
+                fade = -fade / LOGO_FADE_OUT_TIME;
+            } else { // menu fade in
+                fade = fade / MENU_FADE_IN_TIME;
+            }
+            if (fade < 1.0f) {
+                renderer.drawRectangle(0, 0, 200, 200, new ColorF(0, 0, 0, 1.0f - fade), 0);
+            }
         }
     }
 
@@ -190,11 +215,11 @@ public class GameblockOS extends GameInstance<OSNetworkManager> {
     }
 
     private boolean menuLoaded() {
-        return getGameTime() > LOGO_DURATION && gameIcons != null;
+        return skipStartup || getGameTime() > LOGO_DURATION;
     }
 
     private boolean isMenuInteractable() {
-        return getGameTime() > LOGO_DURATION + MENU_FADE_IN_TIME + ICON_FADE_IN_DELAY + ICON_FADE_IN_TIME;
+        return skipStartup || getGameTime() > LOGO_DURATION + MENU_FADE_IN_TIME + ICON_FADE_IN_DELAY + ICON_FADE_IN_TIME;
     }
 
     @Override

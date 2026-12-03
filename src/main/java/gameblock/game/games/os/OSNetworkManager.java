@@ -16,6 +16,8 @@ public class OSNetworkManager extends NetworkManager<GameblockOS> {
     private final GameUpdateType<GameblockOS> multiplayerPrompt = registerMessage(this::receiveMultiplayerPrompt, false, true);
     private final GameUpdateType<GameblockOS> gamesList = registerMessage(this::receiveGamesList, false, true);
     private final GameUpdateType<GameblockOS> selectGame = registerMessage(this::receiveSelectGame, true, false);
+    private final GameUpdateType<GameblockOS> skipStartup = registerMessage(this::receiveSkipStartup, false, true);
+    private final GameUpdateType<GameblockOS> disconnectMessage = registerMessage(this::receiveDisconnectMessage, false, true);
 
     public OSNetworkManager(GameblockOS game) {
         super(game);
@@ -73,5 +75,21 @@ public class OSNetworkManager extends NetworkManager<GameblockOS> {
         int index = packet.get(Integer.class);
 
         game.gameIcons.get(index).clickAction.run();
+    }
+
+    public void sendSkipStartup() {
+        skipStartup.sendToAllClients();
+    }
+
+    public void receiveSkipStartup(GameUpdate.Incoming update, UUID sender) {
+        game.skipStartup();
+    }
+
+    public void sendDisconnectMessage() {
+        disconnectMessage.sendToAllClients();
+    }
+
+    public void receiveDisconnectMessage(GameUpdate.Incoming update, UUID sender) {
+        game.showDisconnectMessage();
     }
 }

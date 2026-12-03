@@ -1,13 +1,17 @@
 package gameblock.game;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import gameblock.capability.GameCapability;
 import gameblock.capability.GameCapabilityProvider;
+import gameblock.registry.GameblockGames;
 import gameblock.registry.GameblockItems;
 import gameblock.util.*;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.Music;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -30,10 +34,14 @@ public abstract class GameInstance <T extends NetworkManager<?>> {
     public GamePrompt<?> prompt = null;
 
     public final PlayerManager players;
-    public final GameControls controls = new GameControls();
+    public final GameControls controls = new GameControls(this);
     public final RenderManager renderer = new RenderManager();
     public final GameblockSoundManager soundManager;
     public final T networkManager;
+
+    private final GameControls.KeyBinding quit = controls.registerKey(InputConstants.KEY_ESCAPE);
+    private int quitTimer = 0;
+    private int quitFadeTimer = 0;
 
     public GameInstance(boolean clientSide, Game<?> gameType) {
         this.clientSide = clientSide;
@@ -206,13 +214,55 @@ public abstract class GameInstance <T extends NetworkManager<?>> {
     public final void baseTick() {
         if (prompt != null && prompt.shouldClose()) prompt = null;
 
+        if (isClientSide() && gameType != GameblockGames.GAMEBLOCK_OS.get()) {
+            if (quit.isPressed()) {
+                if (quitFadeTimer < 10) {
+                    quitFadeTimer++;
+                }
+                if (quitTimer < 40) {
+                    quitTimer++;
+                } else {
+                    networkManager.sendQuitGame();
+                }
+            } else {
+                if (quitFadeTimer > 0) {
+                    quitFadeTimer--;
+                } else {
+                    quitTimer = 0;
+                }
+            }
+        }
+
         tick();
         gameTime++;
     }
 
     protected abstract void tick();
 
-    public abstract void render(float partialTicks);
+    public final void baseRender(float partialTicks) {
+        render(partialTicks);
+        if (prompt != null) prompt.render(partialTicks);
+
+        float quitProg = (quit.isPressed() ? partialTicks : -partialTicks) + quitTimer;
+        float quitProgFade = (quit.isPressed() ? partialTicks : -partialTicks) + quitFadeTimer;
+        if (quitProg > 0.0f) {
+            String ellipsis = ".".repeat(Math.round(Mth.clamp(quitProg / 40, 0.0f, 1.0f) * 4));
+            renderer.drawText(
+                    80,
+                    65,
+                    0.7f,
+                    new ColorF(
+                            1.0f,
+                            1.0f,
+                            1.0f,
+                            Mth.clamp(quitProgFade / 10, 0.0f, 1.0f)
+                    ),
+                    Component.translatable("gui.gameblock.quitting", ellipsis)
+            );
+        }
+    }
+
+    protected abstract void render(float partialTicks);
 
     public Music getMusic() {
         return null;

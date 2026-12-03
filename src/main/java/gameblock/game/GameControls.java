@@ -5,8 +5,14 @@ import net.minecraft.world.phys.Vec2;
 import java.util.HashMap;
 
 public class GameControls {
+    private final GameInstance<?> game;
+
     private final HashMap<Integer, KeyBinding> keyBindings = new HashMap<>();
     private Vec2 mouseCoordinates = new Vec2(Float.NaN, Float.NaN);
+
+    GameControls(GameInstance<?> instance) {
+        this.game = instance;
+    }
 
     public void setMouseCoordinates(Vec2 coords) {
         this.mouseCoordinates = coords;
@@ -32,7 +38,7 @@ public class GameControls {
         //if (isGameOver()) return false;
         KeyBinding binding = keyBindings.get(key);
         if (binding != null) {
-            if (binding.pressAction != null) binding.pressAction.run();
+            if (!game.isGameOver() && binding.pressAction != null) binding.pressAction.run();
             binding.pressed = true;
             return true;
         }
@@ -58,6 +64,10 @@ public class GameControls {
 
         protected KeyBinding(Runnable action) {
             this.pressAction = action;
+        }
+
+        public boolean isPressed() {
+            return pressed;
         }
     }
 }

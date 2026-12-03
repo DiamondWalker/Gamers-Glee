@@ -74,8 +74,7 @@ public class GameScreen extends Screen {
         stack.scale(scale, -scale, 1.0f);
 
         game.renderer.prepareRender(graphics);
-        game.render(partialTicks);
-        if (game.prompt != null) game.prompt.render(partialTicks);
+        game.baseRender(partialTicks);
         game.renderer.endRender();
 
         stack.popPose();
@@ -137,7 +136,7 @@ public class GameScreen extends Screen {
     @Override
     public boolean keyPressed(int pKeyCode, int pScanCode, int pModifiers) {
         if (game.prompt != null && game.prompt.handleKeyPress(pKeyCode)) return true;
-        if (!game.isGameOver() && game.controls.pressKey(pKeyCode)) return true;
+        if (game.controls.pressKey(pKeyCode)) return true;
         return super.keyPressed(pKeyCode, pScanCode, pModifiers);
     }
 
@@ -149,8 +148,13 @@ public class GameScreen extends Screen {
 
     @Override
     public boolean keyReleased(int pKeyCode, int pScanCode, int pModifiers) {
-        if (!game.isGameOver() && game.controls.releaseKey(pKeyCode)) return true;
+        if (game.controls.releaseKey(pKeyCode)) return true;
         return super.keyReleased(pKeyCode, pScanCode, pModifiers);
+    }
+
+    @Override
+    public boolean shouldCloseOnEsc() {
+        return false;
     }
 
     @Override

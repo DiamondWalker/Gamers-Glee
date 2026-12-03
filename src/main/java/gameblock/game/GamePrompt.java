@@ -22,8 +22,11 @@ public abstract class GamePrompt<T extends GameInstance<?>> {
     }
 
     public boolean handleKeyPress(int key) {
-        if (key == InputConstants.KEY_ESCAPE && shouldCloseOnEsc()) {
-            close();
+        if (key == InputConstants.KEY_ESCAPE) {
+            if (shouldCloseOnEsc()) {
+                close();
+            }
+            return false;
         } else if (key == InputConstants.KEY_LEFT) {
             location = Math.max(location - 1, 0);
         } else if (key == InputConstants.KEY_RIGHT) {
@@ -65,7 +68,7 @@ public abstract class GamePrompt<T extends GameInstance<?>> {
         return true;
     }
 
-    public boolean shouldClose() {
+    public final boolean shouldClose() {
         return shouldClose;
     }
 

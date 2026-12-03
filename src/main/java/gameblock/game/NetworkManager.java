@@ -3,10 +3,15 @@ package gameblock.game;
 import com.google.common.collect.LinkedHashMultimap;
 import com.google.common.collect.Multimap;
 import gameblock.GameblockMod;
+import gameblock.capability.GameCapability;
+import gameblock.capability.GameCapabilityProvider;
+import gameblock.game.games.os.GameblockOS;
 import gameblock.packet.GameUpdatePacket;
+import gameblock.registry.GameblockGames;
 import gameblock.registry.GameblockPackets;
 import gameblock.util.GameState;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
 
 import java.util.*;
 import java.util.function.BiConsumer;
@@ -18,6 +23,7 @@ public abstract class NetworkManager <T extends GameInstance<?>> {
     private final Multimap<UUID, GameUpdate.Outgoing> pendingUpdates = LinkedHashMultimap.create();
 
     private final GameUpdateType<T> gameRestart = registerMessage(this::receiveGameRestart, true, false);
+    private final GameUpdateType<T> quitGame = registerMessage(this::receiveQuitGame, true, false);
     private final GameUpdateType<T> gameState = registerMessage(this::receiveGameState, false, true);
 
     public NetworkManager(T game) {
@@ -30,6 +36,18 @@ public abstract class NetworkManager <T extends GameInstance<?>> {
 
     public final void receiveGameRestart(GameUpdate.Incoming packet, UUID sender) {
         game.restart();
+    }
+
+    public final void sendQuitGame() {
+        quitGame.sendToServer();
+    }
+
+    public final void receiveQuitGame(GameUpdate.Incoming packet, UUID sender) {
+        Player mainPlayer = game.players.getHostPlayer();
+        GameCapability cap = mainPlayer.getCapability(GameCapabilityProvider.CAPABILITY_GAME, null).orElse(null);
+        if (cap != null) {
+            cap.startGame(GameblockGames.GAMEBLOCK_OS.get(), GameblockOS::skipStartup);
+        }
     }
 
     public final void sendGameState(GameState state) {
