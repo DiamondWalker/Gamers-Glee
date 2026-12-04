@@ -1,12 +1,10 @@
 package gameblock.game.games.paddles;
 
 import gameblock.game.GameInstance;
-import gameblock.registry.GameblockPackets;
-import gameblock.registry.GameblockSounds;
-import gameblock.util.Direction1D;
-import gameblock.util.Hitbox;
+import gameblock.util.physics.Direction1D;
+import gameblock.util.physics.Hitbox;
 import gameblock.util.MathHelper;
-import gameblock.util.RectangleHitbox;
+import gameblock.util.physics.RectangleHitbox;
 import net.minecraft.world.phys.Vec2;
 
 public class PaddlesBall {

@@ -1,8 +1,7 @@
-package gameblock.util;
+package gameblock.util.physics;
 
 import gameblock.game.GameInstance;
 import net.minecraft.world.phys.Vec2;
-import org.apache.commons.lang3.NotImplementedException;
 
 public abstract class Hitbox {
     protected Vec2 origin;

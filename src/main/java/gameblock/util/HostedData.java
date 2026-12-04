@@ -10,21 +10,9 @@ import java.util.HashMap;
 import java.util.UUID;
 
 public class HostedData {
-    public static final String DISCORD_URL;
     public static final HashMap<UUID, String> JOIN_MESSAGES = new HashMap<>();
 
     static {
-        String discordLink;
-        try {
-            URL link = new URL("https://raw.githubusercontent.com/DiamondWalker/Gamer-s-Glee-Data/refs/heads/main/discord.txt");
-            BufferedReader reader = new BufferedReader(new InputStreamReader(link.openStream()));
-            discordLink = reader.readLine();
-        } catch (Exception e) {
-            discordLink = null;
-        }
-
-        DISCORD_URL = discordLink;
-
         try {
             URL link = new URL("https://raw.githubusercontent.com/DiamondWalker/super_scary.jar/refs/heads/master/supporters.txt");
             BufferedReader reader = new BufferedReader(new InputStreamReader(link.openStream()));

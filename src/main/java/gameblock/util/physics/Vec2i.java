@@ -1,11 +1,10 @@
-package gameblock.util;
+package gameblock.util.physics;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import net.minecraft.Util;
 import net.minecraft.core.Vec3i;
 import net.minecraft.util.ExtraCodecs;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.stream.IntStream;
 
@@ -66,16 +65,6 @@ public class Vec2i implements Comparable<Vec2i> {
 
     public int getY() {
         return this.y;
-    }
-
-    protected Vec2i setX(int pX) {
-        this.x = pX;
-        return this;
-    }
-
-    protected Vec2i setY(int pY) {
-        this.y = pY;
-        return this;
     }
 
     public Vec2i offset(int x, int y) {

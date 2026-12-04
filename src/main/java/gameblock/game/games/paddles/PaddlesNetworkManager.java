@@ -5,7 +5,7 @@ import gameblock.game.GameUpdateType;
 import gameblock.game.NetworkManager;
 import gameblock.registry.GameblockSounds;
 import gameblock.util.CompletionStatus;
-import gameblock.util.Direction1D;
+import gameblock.util.physics.Direction1D;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.phys.Vec2;
 import net.minecraftforge.registries.RegistryObject;
@@ -14,7 +14,6 @@ import java.util.UUID;
 
 public class PaddlesNetworkManager extends NetworkManager<PaddlesGame> {
     private final GameUpdateType<PaddlesGame> gameStart = registerMessage(this::receiveGameStart, false, true);
-    private final GameUpdateType<PaddlesGame> gameStop = registerMessage(this::receiveGameStop, false, true);
     private final GameUpdateType<PaddlesGame> roundEnd = registerMessage(this::receiveRoundEnd, false, true);
     private final GameUpdateType<PaddlesGame> scoreUpdate = registerMessage(this::receiveScoreUpdate, false, true);
     private final GameUpdateType<PaddlesGame> clientToServerPaddleUpdate = registerMessage(this::receiveClientToServerPaddleUpdate, true, false);
@@ -36,14 +35,6 @@ public class PaddlesNetworkManager extends NetworkManager<PaddlesGame> {
         UUID rightPlayer = update.get(UUID.class);
 
         game.startGame(leftPlayer, rightPlayer);
-    }
-
-    void sendGameStop() {
-        gameStop.sendToAllClients();
-    }
-
-    private void receiveGameStop(GameUpdate.Incoming update, UUID sender) {
-        game.stopGame();
     }
 
     void sendRoundEnd(Direction1D winningSide, boolean finalRound) {

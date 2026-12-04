@@ -4,8 +4,8 @@ import gameblock.game.GameUpdate;
 import gameblock.game.GameUpdateType;
 import gameblock.game.NetworkManager;
 import gameblock.registry.GameblockSounds;
-import gameblock.util.Direction1D;
-import gameblock.util.Vec2i;
+import gameblock.util.physics.Direction1D;
+import gameblock.util.physics.Vec2i;
 
 import java.util.UUID;
 

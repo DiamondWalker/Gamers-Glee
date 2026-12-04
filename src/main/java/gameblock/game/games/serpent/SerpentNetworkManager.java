@@ -3,11 +3,9 @@ package gameblock.game.games.serpent;
 import gameblock.game.GameUpdate;
 import gameblock.game.GameUpdateType;
 import gameblock.game.NetworkManager;
-import gameblock.packet.GameUpdatePacket;
 import gameblock.registry.GameblockSounds;
-import gameblock.util.Direction2D;
-import gameblock.util.Vec2i;
-import net.minecraft.server.level.ServerPlayer;
+import gameblock.util.physics.Direction2D;
+import gameblock.util.physics.Vec2i;
 
 import java.util.ArrayList;
 import java.util.Random;

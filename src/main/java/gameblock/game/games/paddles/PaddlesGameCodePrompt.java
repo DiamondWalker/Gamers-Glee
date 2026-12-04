@@ -1,7 +1,7 @@
 package gameblock.game.games.paddles;
 
 import gameblock.game.GamePrompt;
-import gameblock.util.ColorF;
+import gameblock.util.rendering.ColorF;
 import net.minecraft.network.chat.Component;
 import org.lwjgl.glfw.GLFW;
 

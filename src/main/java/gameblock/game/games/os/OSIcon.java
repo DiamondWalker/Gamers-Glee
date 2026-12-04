@@ -1,6 +1,6 @@
 package gameblock.game.games.os;
 
-import gameblock.util.ColorF;
+import gameblock.util.rendering.ColorF;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;

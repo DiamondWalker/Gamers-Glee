@@ -1,6 +1,7 @@
-package gameblock.util;
+package gameblock.util.physics;
 
 import gameblock.game.GameInstance;
+import gameblock.util.rendering.ColorF;
 import net.minecraft.world.phys.Vec2;
 
 public class RectangleHitbox extends Hitbox {

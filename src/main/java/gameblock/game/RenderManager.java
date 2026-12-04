@@ -3,8 +3,8 @@ package gameblock.game;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
 import com.mojang.math.Axis;
-import gameblock.util.ColorF;
-import gameblock.util.TextRenderingRules;
+import gameblock.util.rendering.ColorF;
+import gameblock.util.rendering.TextRenderingRules;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -133,6 +133,22 @@ public class RenderManager {
 
     public final void drawText(float x, float y, float scale, ColorF color, Component... lines) {
         drawText(x, y, scale, lines, color);
+    }
+
+    public final float getTextWidth(String text, float scale) {
+        return scale * Minecraft.getInstance().font.width(text);
+    }
+
+    public final float getTextWidth(Component text, float scale) {
+        return scale * Minecraft.getInstance().font.width(text);
+    }
+
+    public final float getTextHeight(String text, float scale) {
+        return scale * Minecraft.getInstance().font.lineHeight;
+    }
+
+    public final float getTextHeight(Component text, float scale) {
+        return scale * Minecraft.getInstance().font.lineHeight;
     }
 
     public final void drawRectangle(float x, float y, float width, float height, ColorF color, float angle) {

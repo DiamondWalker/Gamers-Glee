@@ -1,11 +1,9 @@
 package gameblock.game.games.os;
 
 import gameblock.game.GamePrompt;
-import gameblock.registry.GameblockPackets;
-import gameblock.util.ColorF;
+import gameblock.util.rendering.ColorF;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.phys.Vec2;
 
@@ -49,10 +47,16 @@ public class MultiplayerGamePrompt extends GamePrompt<GameblockOS> {
         game.renderer.drawText(0, 8, 0.8f, new ColorF(0.8f), Component.literal(entry));
 
         if (System.nanoTime() % 1e9 < 5e8) {
-            Font font = Minecraft.getInstance().font;
-            float width = font.width(entry.substring(0, location));
-            float height = font.lineHeight;
-            game.renderer.drawRectangle(-(float) font.width(entry) * 0.8f / 2 + width * 0.8f, 8, 1.0f, height * 0.8f, new ColorF(0.8f), 0);
+            float width = game.renderer.getTextWidth(entry.substring(0, location), 0.8f);
+            float height = game.renderer.getTextHeight(entry.substring(0, location), 0.8f);
+            game.renderer.drawRectangle(
+                    -game.renderer.getTextWidth(entry, 0.8f) / 2 + width,
+                    8,
+                    1.0f,
+                    height,
+                    new ColorF(0.8f),
+                    0
+            );
         }
 
 

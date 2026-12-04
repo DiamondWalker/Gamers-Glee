@@ -6,6 +6,8 @@ import gameblock.capability.GameCapabilityProvider;
 import gameblock.registry.GameblockGames;
 import gameblock.registry.GameblockItems;
 import gameblock.util.*;
+import gameblock.util.physics.Direction1D;
+import gameblock.util.rendering.ColorF;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;

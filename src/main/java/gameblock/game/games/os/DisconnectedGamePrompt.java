@@ -1,7 +1,7 @@
 package gameblock.game.games.os;
 
 import gameblock.game.GamePrompt;
-import gameblock.util.ColorF;
+import gameblock.util.rendering.ColorF;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.phys.Vec2;
 

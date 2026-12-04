@@ -1,12 +1,13 @@
 package gameblock.util;
 
-import java.util.ArrayList;
+import gameblock.util.physics.Vec2i;
+
 import java.util.function.BiConsumer;
 import java.util.function.Function;
 
 public class TileGrid2D<T> {
     private final Object[][] array;
-    private final Object defaultValue;
+    private final T defaultValue;
     private final Vec2i origin;
     public final int minX, maxX, minY, maxY;
 
@@ -47,7 +48,7 @@ public class TileGrid2D<T> {
      */
     public void setAll(Function<T, T> func) {
         for (int x = 0; x < array.length; x++) {
-            for (int y = 0; y < array[0].length; y++) {
+            for (int y = 0; y < array[x].length; y++) {
                 array[x][y] = func.apply((T) array[x][y]);
             }
         }
@@ -55,7 +56,7 @@ public class TileGrid2D<T> {
 
     public T get(int x, int y) {
         Vec2i index = transformCoordinates(x, y);
-        return index != null ? (T) array[index.getX()][index.getY()] : (T) defaultValue;
+        return index != null ? (T) array[index.getX()][index.getY()] : defaultValue;
     }
 
     public void forEach(BiConsumer<Vec2i, T> func) {

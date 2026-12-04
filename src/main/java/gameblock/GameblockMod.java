@@ -19,7 +19,9 @@ public class GameblockMod
     public static final Logger LOGGER = LogUtils.getLogger();
 
 
-    public GameblockMod(FMLJavaModLoadingContext context) {
+    public GameblockMod() {
+        FMLJavaModLoadingContext context = FMLJavaModLoadingContext.get();
+
         IEventBus modEventBus = context.getModEventBus();
 
         GameblockCustomRegistries.register(modEventBus);

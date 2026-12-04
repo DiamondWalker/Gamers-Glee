@@ -1,21 +1,20 @@
-package gameblock.util;
+package gameblock.util.rendering;
 
+import gameblock.util.physics.Direction1D;
 import net.minecraft.client.gui.Font;
 import net.minecraft.network.chat.Component;
-import org.w3c.dom.Text;
 
 import java.util.ArrayList;
 import java.util.Optional;
-import java.util.Stack;
 
 public class TextRenderingRules {
-    int maxWidth = Integer.MAX_VALUE;
-    int maxLines = Integer.MAX_VALUE;
-    Direction1D alignment = Direction1D.CENTER;
+    private int maxWidth = Integer.MAX_VALUE;
+    private int maxLines = Integer.MAX_VALUE;
 
     public TextRenderingRules setMaxWidth() {
         return setMaxWidth(Integer.MAX_VALUE);
     }
+
     public TextRenderingRules setMaxWidth(int maxWidth) {
         this.maxWidth = maxWidth;
         return this;

@@ -24,6 +24,8 @@ public class GameblockItems {
     public static final RegistryObject<Item> CARTRIDGE_FLYING_CHICKEN = ITEMS.register("flying_chicken", () -> new CartridgeItem<>(GameblockGames.FLYING_CHICKEN)); // flappy bird
     public static final RegistryObject<Item> CARTRIDGE_DEFUSAL = ITEMS.register("defusal", () -> new CartridgeItem<>(GameblockGames.DEFUSAL)); // minesweeper
     public static final RegistryObject<Item> CARTRIDGE_PADDLES = ITEMS.register("paddles", () -> new CartridgeItem<>(GameblockGames.PADDLES, 2, 2));
+    public static final RegistryObject<Item> CARTRIDGE_CHESS = ITEMS.register("chess", () -> new CartridgeItem<>(GameblockGames.CHESS, 2, 2));
+    public static final RegistryObject<Item> CARTRIDGE_UNE_CARTE = ITEMS.register("une_carte", () -> new CartridgeItem<>(GameblockGames.UNE_CARTE, 2, 8));
     /*public static final RegistryObject<Item> CARTRIDGE_RHYTHM_FIGURES = ITEMS.register("rhythm_figures", () -> new CartridgeItem(Game::new)); // just shapes and beats
     public static final RegistryObject<Item> CARTRIDGE_SUPER_PLUMBER_DUDES = ITEMS.register("super_plumber_dudes", () -> new CartridgeItem(Game::new)); // super mario bros
     public static final RegistryObject<Item> CARTRIDGE_MILLIONAIRE = ITEMS.register("millionaire", () -> new CartridgeItem(Game::new)); // monopoly
@@ -39,7 +41,6 @@ public class GameblockItems {
     public static final RegistryObject<Item> CARTRIDGE_CELESTIAL = ITEMS.register("celestial", () -> new CartridgeItem(Game::new)); // celeste*/
 
 
-    // Creates a creative tab with the id "examplemod:example_tab" for the example item, that is placed after the combat tab
     public static final RegistryObject<CreativeModeTab> CREATIVE_TAB = CREATIVE_MODE_TABS.register("games", () -> CreativeModeTab.builder()
             .withTabsBefore(CreativeModeTabs.COMBAT)
             .icon(() -> GAMEBLOCK.get().getDefaultInstance())
