@@ -10,10 +10,11 @@
     "0.1.4": "-fixed a major issue where Defusal tile state was not properly checked before revealing tiles. This caused multiple bugs such as the reveal sound being played when clicking a previously-revealed tile and players having the ability to \"override\" bombs by revealing a flagged/question-marked tile, putting the game in a softlocked state where the player can never flag that bomb again\n-the Discord invite link is now fetched from the internet, allowing me to remotely update the link shown in-game should the invite link change\n-the update.json file used by the update checker is now stored in a different repository from the main project",
     "0.1.5": "-added supporter perks\n-fixed Gamer's Glee's custom creative tab being unnamed\n-resprited all items\n-Endermen now drop game cartridges when killed by a Creeper",
     "0.1.6": "-fixed DiamondWalker's supporter message displaying for all players\n-updated mod logo",
-    "0.2": "-massive backend rewrite to several parts of the mod (WARNING: game save data may be lost)\n-fixed a memory leak related to sounds\n-added a progress bar to Block Break\n-fixed Block Break GUI rendering behind the game scene\n-added system for multiplayer games\n-added Paddles game\n-removed the Discord invite link on world join"
+    "0.2": "-massive backend rewrite to several parts of the mod (WARNING: game save data may be lost)\n-fixed a memory leak related to sounds\n-added a progress bar to Block Break\n-fixed Block Break GUI rendering behind the game scene\n-added system for multiplayer games\n-added Paddles game\n-removed the Discord invite link on world join",
+    "0.2.1": "-removed unused loading screen for the Gameblock OS\n-added a popup message when the host of a multiplayer game closes the game\n-games can no longer be closed by pressing Esc\n-holding Esc while in a game will now send you back to the OS screen\n-added a Power Off icon to the OS screen that will close the Gameblock\n-updated version checker link\n-changed cartridges to drop when a Creeper kills a Zombie rather than and Enderman"
   },
   "promos": {
-    "1.20.1-latest": "0.2",
-    "1.20.1-recommended": "0.2"
+    "1.20.1-latest": "0.2.1",
+    "1.20.1-recommended": "0.2.1"
   }
 }

@@ -19,7 +19,7 @@ public class CartridgeDropHandler {
     @SubscribeEvent
     public static void handleMobDrop(LivingDropsEvent event) {
         LivingEntity dropper = event.getEntity();
-        if (dropper.getType() == EntityType.ENDERMAN && event.getSource().getEntity() instanceof Creeper) {
+        if (dropper.getType() == EntityType.ZOMBIE && event.getSource().getEntity() instanceof Creeper) {
             Item[] cartridges = new Item[] {
                     GameblockItems.CARTRIDGE_BLOCK_BREAK.get(),
                     GameblockItems.CARTRIDGE_SERPENT.get(),
