@@ -41,6 +41,11 @@ public class GameUpdate {
          * @throws IllegalStateException if the next object does not match the given class
          */
         public <T> T get(Class<T> clazz) {
+            // support for enums
+            if (Enum.class.isAssignableFrom(clazz)) {
+                return clazz.getEnumConstants()[get(Integer.class)];
+            }
+
             Object current = data.get(readIndex++);
             if (!current.getClass().equals(clazz)) throw new IllegalStateException("Incorrectly expected type " + clazz.getName() + ". Provided type " + current.getClass().getName());
             return clazz.cast(current);
@@ -61,6 +66,11 @@ public class GameUpdate {
          * @param <T> The data type
          */
         public <T> Outgoing add(T data) {
+            // support for enums
+            if (Enum.class.isAssignableFrom(data.getClass())) {
+                return add(((Enum<?>)data).ordinal());
+            }
+
             this.data.add(data);
             return this;
         }

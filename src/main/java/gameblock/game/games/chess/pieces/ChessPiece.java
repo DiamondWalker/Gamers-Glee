@@ -23,8 +23,8 @@ public abstract class ChessPiece {
         this.team = team;
         currX = x;
         currY = y;
-        textureU = team == ChessTeam.BLACK ? 14 : 0;
-        textureV = spriteSheetPos * 14;
+        textureU = team == ChessTeam.BLACK ? ChessGame.SQUARE_SIZE : 0;
+        textureV = spriteSheetPos * ChessGame.SQUARE_SIZE;
     }
 
     public int getX() {
@@ -55,6 +55,22 @@ public abstract class ChessPiece {
         }
 
         return false;
+    }
+
+    protected final List<Vec2i> traceLine(int offX, int offY) {
+        ArrayList<Vec2i> positions = new ArrayList<>();
+
+        int x = 0;//currX;
+        int y = 0;//currY;
+        for (int i = 0; i < 8; i++) {
+            x += offX;
+            y += offY;
+
+            positions.add(new Vec2i(x, y));
+            if (game.getPieceAt(x + currX, y + currY) != null) break;
+        }
+
+        return positions;
     }
 
     abstract List<Vec2i> getPossibleMoves();

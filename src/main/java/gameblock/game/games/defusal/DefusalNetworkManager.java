@@ -48,11 +48,11 @@ public class DefusalNetworkManager extends NetworkManager<DefusalGame> {
     }
 
     public void sendTileClick(Direction1D mouse, Vec2i tile) {
-        tileClick.sendToServer().add(mouse.ordinal()).add(tile.getX()).add(tile.getY());
+        tileClick.sendToServer().add(mouse).add(tile.getX()).add(tile.getY());
     }
 
     public void receiveTileClick(GameUpdate.Incoming update, UUID sender) {
-        Direction1D mouse = Direction1D.values()[update.get(Integer.class)];
+        Direction1D mouse = update.get(Direction1D.class);
         Vec2i tileClicked = new Vec2i(update.get(Integer.class), update.get(Integer.class));
 
         if (mouse == Direction1D.LEFT) {
@@ -93,12 +93,12 @@ public class DefusalNetworkManager extends NetworkManager<DefusalGame> {
         tileState.sendToAllClients()
                 .add((short) tile.getX())
                 .add((short) tile.getY())
-                .add(state.ordinal());
+                .add(state);
     }
 
     public void receiveTileState(GameUpdate.Incoming update, UUID sender) {
         Vec2i tile = new Vec2i(update.get(Short.class), update.get(Short.class));
-        DefusalTile.State state = DefusalTile.State.values()[update.get(Integer.class)];
+        DefusalTile.State state = update.get(DefusalTile.State.class);
 
         game.tiles.get(tile.getX(), tile.getY()).setState(state);
     }

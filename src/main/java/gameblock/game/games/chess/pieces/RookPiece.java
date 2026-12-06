@@ -16,12 +16,10 @@ public class RookPiece extends ChessPiece {
     List<Vec2i> getPossibleMoves() {
         ArrayList<Vec2i> moves = new ArrayList<>();
 
-        for (int i = 0; i < 8; i++) {
-            moves.add(new Vec2i(i, 0));
-            moves.add(new Vec2i(-i, 0));
-            moves.add(new Vec2i(0, i));
-            moves.add(new Vec2i(0, -i));
-        }
+        moves.addAll(traceLine(0, 1));
+        moves.addAll(traceLine(0, -1));
+        moves.addAll(traceLine(1, 0));
+        moves.addAll(traceLine(-1, 0));
 
         return moves;
     }

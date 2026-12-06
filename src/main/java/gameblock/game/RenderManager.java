@@ -258,11 +258,11 @@ public class RenderManager {
     }
 
     public final void drawTexture(ResourceLocation texture, float x, float y, float width, float height, float angle, int u, int v, int uWidth, int vHeight) {
-        drawTexture(texture, x, y, width, height, angle, u, v, uWidth, vHeight, new ColorF(1.0f));
+        drawTexture(texture, x, y, width, height, angle, u, v, uWidth, vHeight, ColorF.WHITE);
     }
 
     public final void drawTexture(ResourceLocation texture, float x, float y, float width, float height, float angle) {
-        drawTexture(texture, x, y, width, height, angle, new ColorF(1.0f));
+        drawTexture(texture, x, y, width, height, angle, ColorF.WHITE);
     }
 
     public final void drawTexture(ResourceLocation texture, float x, float y, float width, float height, float angle, int u, int v, int uWidth, int vHeight, ColorF color) {

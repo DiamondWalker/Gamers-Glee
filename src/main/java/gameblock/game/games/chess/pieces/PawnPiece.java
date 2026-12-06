@@ -18,7 +18,7 @@ public class PawnPiece extends ChessPiece {
         if (game.getPieceAt(getX(), getY() + 1) == null) {
             moves.add(new Vec2i(0, 1));
 
-            if ((getX() == 1 || getY() == 6) && game.getPieceAt(getX(), getY() + 2) == null) { // starting lines
+            if ((getY() == 1 || getY() == 6) && game.getPieceAt(getX(), getY() + 2) == null) { // starting lines
                 moves.add(new Vec2i(0, 2));
             }
         }

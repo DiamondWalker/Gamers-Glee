@@ -51,11 +51,11 @@ public abstract class NetworkManager <T extends GameInstance<?>> {
     }
 
     public final void sendGameState(GameState state) {
-        gameState.sendToAllClients().add(state.ordinal());
+        gameState.sendToAllClients().add(state);
     }
 
     public final void receiveGameState(GameUpdate.Incoming packet, UUID sender) {
-        game.setGameState(GameState.values()[packet.get(Integer.class)]);
+        game.setGameState(packet.get(GameState.class));
     }
 
     /**
@@ -96,7 +96,12 @@ public abstract class NetworkManager <T extends GameInstance<?>> {
     public final void receive(GameUpdate.Incoming update, UUID sender) {
         GameUpdateType<?> updateType = messages.get(update.messageType);
         if (game.isClientSide() ? updateType.acceptOnClient() : updateType.acceptOnServer()) {
-            updateType.handler.accept(update, sender);
+            // forge is stupid and swallows packet exceptions so this should fix it
+            try {
+                updateType.handler.accept(update, sender);
+            } catch (Exception e) {
+                GameblockMod.LOGGER.error("Exception thrown while receiving game update", e);
+            }
         } else {
             GameblockMod.LOGGER.warn("Ignoring game update with ID {} as it is not accepted on the {} side", update.messageType, game.isClientSide() ? "client" : "server");
         }

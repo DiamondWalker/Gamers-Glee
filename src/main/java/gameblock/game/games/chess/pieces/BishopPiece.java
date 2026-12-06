@@ -16,12 +16,10 @@ public class BishopPiece extends ChessPiece {
     List<Vec2i> getPossibleMoves() {
         ArrayList<Vec2i> moves = new ArrayList<>();
 
-        for (int i = 0; i < 8; i++) {
-            moves.add(new Vec2i(i, i));
-            moves.add(new Vec2i(-i, i));
-            moves.add(new Vec2i(i, -i));
-            moves.add(new Vec2i(-i, -i));
-        }
+        moves.addAll(traceLine(1, 1));
+        moves.addAll(traceLine(-1, 1));
+        moves.addAll(traceLine(1, -1));
+        moves.addAll(traceLine(-1, -1));
 
         return moves;
     }

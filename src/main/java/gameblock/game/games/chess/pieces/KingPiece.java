@@ -14,6 +14,10 @@ public class KingPiece extends ChessPiece {
     @Override
     List<Vec2i> getPossibleMoves() {
         return List.of(
+                new Vec2i(0, 1),
+                new Vec2i(0, -1),
+                new Vec2i(1, 0),
+                new Vec2i(-1, 0),
                 new Vec2i(1, 1),
                 new Vec2i(-1, 1),
                 new Vec2i(1, -1),

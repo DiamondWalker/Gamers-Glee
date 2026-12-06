@@ -21,7 +21,7 @@ public class SerpentNetworkManager extends NetworkManager<SerpentGame> {
 
     public void sendSnakeUpdate(Direction2D snakeDirection, ArrayList<Vec2i> coords) {
         GameUpdate.Outgoing update = snakeUpdate.sendToServer()
-                .add(snakeDirection.ordinal())
+                .add(snakeDirection)
                 .add(coords.size());
 
         for (Vec2i coord : coords) {
@@ -30,7 +30,7 @@ public class SerpentNetworkManager extends NetworkManager<SerpentGame> {
     }
 
     public void receiveSnakeUpdate(GameUpdate.Incoming packet, UUID sender) {
-        game.setSnakeDirection(Direction2D.values()[packet.get(Integer.class)]);
+        game.setSnakeDirection(packet.get(Direction2D.class));
 
         int segmentCount = packet.get(Integer.class);
 

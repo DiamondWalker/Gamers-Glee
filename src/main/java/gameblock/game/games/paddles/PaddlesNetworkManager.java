@@ -38,11 +38,11 @@ public class PaddlesNetworkManager extends NetworkManager<PaddlesGame> {
     }
 
     void sendRoundEnd(Direction1D winningSide, boolean finalRound) {
-        roundEnd.sendToAllClients().add(winningSide.ordinal()).add(finalRound);
+        roundEnd.sendToAllClients().add(winningSide).add(finalRound);
     }
 
     private void receiveRoundEnd(GameUpdate.Incoming update, UUID sender) {
-        Direction1D winningSide = Direction1D.values()[update.get(Integer.class)];
+        Direction1D winningSide = update.get(Direction1D.class);
         boolean finalRound = update.get(Boolean.class);
 
         game.scoreTimer = 40;
@@ -86,12 +86,12 @@ public class PaddlesNetworkManager extends NetworkManager<PaddlesGame> {
     }
 
     void sendServerToClientPaddleUpdate(float pos, Direction1D dir) {
-        serverToClientPaddleUpdate.sendToAllClients().add(pos).add(dir.ordinal());
+        serverToClientPaddleUpdate.sendToAllClients().add(pos).add(dir);
     }
 
     private void receiveServerToClientPaddleUpdate(GameUpdate.Incoming update, UUID sender) {
         float pos = update.get(Float.class);
-        Direction1D dir = Direction1D.values()[update.get(Integer.class)];
+        Direction1D dir = update.get(Direction1D.class);
 
         Paddle paddle;
         if (dir == Direction1D.LEFT) {
@@ -154,11 +154,11 @@ public class PaddlesNetworkManager extends NetworkManager<PaddlesGame> {
     }
 
     void sendGameCodeConfirmation(CompletionStatus status, UUID target) {
-        gameCodeConfirmation.sendToClient(target).add(status.ordinal());
+        gameCodeConfirmation.sendToClient(target).add(status);
     }
 
     private void receiveGameCodeConfirmation(GameUpdate.Incoming update, UUID sender) {
-        CompletionStatus result = CompletionStatus.values()[update.get(Integer.class)];
+        CompletionStatus result = update.get(CompletionStatus.class);
 
         if (result == CompletionStatus.SUCCESS) {
             if (game.prompt instanceof PaddlesGameCodePrompt) game.prompt.close();
