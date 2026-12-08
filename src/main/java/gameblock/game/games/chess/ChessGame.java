@@ -1,7 +1,9 @@
 package gameblock.game.games.chess;
 
+import com.google.common.collect.ImmutableList;
 import gameblock.GameblockMod;
 import gameblock.game.GameInstance;
+import gameblock.game.games.chess.ai.ChessAI;
 import gameblock.game.games.chess.pieces.*;
 import gameblock.registry.GameblockGames;
 import gameblock.util.physics.Direction1D;
@@ -11,22 +13,25 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec2;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Stack;
 import java.util.UUID;
 
-public class ChessGame extends GameInstance<ChessNetworkManager> {
+public class ChessGame extends GameInstance<ChessNetworkManager> implements IChessBoard {
     public static ResourceLocation SPRITE = ResourceLocation.fromNamespaceAndPath(GameblockMod.MODID, "textures/gui/game/chess.png");
     public static final int SQUARE_SIZE = 16;
 
     private ArrayList<ChessPiece> pieces = new ArrayList<>();
     private Stack<ChessPiece> removedPieces = new Stack<>();
 
-    private KingPiece whiteKing = null;
-    private KingPiece blackKing = null;
+    private ChessPiece whiteKing = null;
+    private ChessPiece blackKing = null;
 
     ChessTeam teamToMove = ChessTeam.WHITE;
     private UUID whitePlayer;
     private UUID blackPlayer;
+
+    private ChessAI ai = new ChessAI(ChessTeam.BLACK);
 
     // client only
     private ChessPiece selectedPiece;
@@ -49,30 +54,30 @@ public class ChessGame extends GameInstance<ChessNetworkManager> {
         super.initialize();
 
         for (int i = 0; i < 8; i++) {
-            pieces.add(new PawnPiece(this, ChessTeam.WHITE, i, 1));
-            pieces.add(new PawnPiece(this, ChessTeam.BLACK, i, 6));
+            pieces.add(new ChessPiece(this, ChessPieceType.PAWN, ChessTeam.WHITE, i, 1));
+            pieces.add(new ChessPiece(this, ChessPieceType.PAWN, ChessTeam.BLACK, i, 6));
         }
 
-        pieces.add(new RookPiece(this, ChessTeam.WHITE, 0, 0));
-        pieces.add(new RookPiece(this, ChessTeam.WHITE, 7, 0));
-        pieces.add(new RookPiece(this, ChessTeam.BLACK, 0, 7));
-        pieces.add(new RookPiece(this, ChessTeam.BLACK, 7, 7));
+        pieces.add(new ChessPiece(this, ChessPieceType.ROOK, ChessTeam.WHITE, 0, 0));
+        pieces.add(new ChessPiece(this, ChessPieceType.ROOK, ChessTeam.WHITE, 7, 0));
+        pieces.add(new ChessPiece(this, ChessPieceType.ROOK, ChessTeam.BLACK, 0, 7));
+        pieces.add(new ChessPiece(this, ChessPieceType.ROOK, ChessTeam.BLACK, 7, 7));
 
-        pieces.add(new KnightPiece(this, ChessTeam.WHITE, 1, 0));
-        pieces.add(new KnightPiece(this, ChessTeam.WHITE, 6, 0));
-        pieces.add(new KnightPiece(this, ChessTeam.BLACK, 1, 7));
-        pieces.add(new KnightPiece(this, ChessTeam.BLACK, 6, 7));
+        pieces.add(new ChessPiece(this, ChessPieceType.KNIGHT, ChessTeam.WHITE, 1, 0));
+        pieces.add(new ChessPiece(this, ChessPieceType.KNIGHT, ChessTeam.WHITE, 6, 0));
+        pieces.add(new ChessPiece(this, ChessPieceType.KNIGHT, ChessTeam.BLACK, 1, 7));
+        pieces.add(new ChessPiece(this, ChessPieceType.KNIGHT, ChessTeam.BLACK, 6, 7));
 
-        pieces.add(new BishopPiece(this, ChessTeam.WHITE, 2, 0));
-        pieces.add(new BishopPiece(this, ChessTeam.WHITE, 5, 0));
-        pieces.add(new BishopPiece(this, ChessTeam.BLACK, 2, 7));
-        pieces.add(new BishopPiece(this, ChessTeam.BLACK, 5, 7));
+        pieces.add(new ChessPiece(this, ChessPieceType.BISHOP, ChessTeam.WHITE, 2, 0));
+        pieces.add(new ChessPiece(this, ChessPieceType.BISHOP, ChessTeam.WHITE, 5, 0));
+        pieces.add(new ChessPiece(this, ChessPieceType.BISHOP, ChessTeam.BLACK, 2, 7));
+        pieces.add(new ChessPiece(this, ChessPieceType.BISHOP, ChessTeam.BLACK, 5, 7));
 
-        pieces.add(new QueenPiece(this, ChessTeam.WHITE, 4, 0));
-        pieces.add(new QueenPiece(this, ChessTeam.BLACK, 4, 7));
+        pieces.add(new ChessPiece(this, ChessPieceType.QUEEN, ChessTeam.WHITE, 4, 0));
+        pieces.add(new ChessPiece(this, ChessPieceType.QUEEN, ChessTeam.BLACK, 4, 7));
 
-        pieces.add(whiteKing = new KingPiece(this, ChessTeam.WHITE, 3, 0));
-        pieces.add(blackKing = new KingPiece(this, ChessTeam.BLACK, 3, 7));
+        pieces.add(whiteKing = new ChessPiece(this, ChessPieceType.KING, ChessTeam.WHITE, 3, 0));
+        pieces.add(blackKing = new ChessPiece(this, ChessPieceType.KING, ChessTeam.BLACK, 3, 7));
 
         // PLACEHOLDER
         if (!isClientSide()) {
@@ -92,7 +97,7 @@ public class ChessGame extends GameInstance<ChessNetworkManager> {
         }
 
         if (!isClientSide()) {
-            // teamToMove = teamToMove == ChessTeam.WHITE ? ChessTeam.BLACK : ChessTeam.WHITE;
+            teamToMove = teamToMove == ChessTeam.WHITE ? ChessTeam.BLACK : ChessTeam.WHITE;
             networkManager.sendAdvanceTurn(piece, x, y, teamToMove);
         } else {
             movingPiece = piece;
@@ -113,6 +118,10 @@ public class ChessGame extends GameInstance<ChessNetworkManager> {
         }
 
         return null;
+    }
+
+    public List<ChessPiece> getAllPieces() {
+        return ImmutableList.copyOf(pieces);
     }
 
     public ChessTeam getPlayerTeam(UUID player) {
@@ -158,6 +167,12 @@ public class ChessGame extends GameInstance<ChessNetworkManager> {
             if (movingTicks++ >= 60) {
                 movingPiece = null;
                 removingPiece = null;
+            }
+        }
+
+        if (!isClientSide()) {
+            if (teamToMove == ChessTeam.BLACK) {
+                ai.pickMove(this, 5);
             }
         }
     }
